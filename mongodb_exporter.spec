@@ -3,9 +3,9 @@
 %global group prometheus
 
 Name: mongodb_exporter
-Version: 0.53.0
+Version: 0.55.0
 Release: 1%{?dist}
-Summary: A Prometheus exporter for MongoDB including sharding, replication and storage engines
+Summary: Prometheus exporter for MongoDB metrics
 License: ASL 2.0
 URL:     https://github.com/percona/mongodb_exporter
 
@@ -54,11 +54,32 @@ exit 0
 %{_unitdir}/%{name}.service
 
 %changelog
-* Fri Sep 04 2026 Ivan Garcia <igarcia@cloudox.org> - 0.53.0
+* Sat Nov 28 2026 Ivan Garcia <igarcia@cloudox.org> - 0.55.0-1
+- Update to 0.55.0
+- Publish RPMs as GitHub release assets instead of copying them over SSH
+- 0.55.0: New Percona Backup for MongoDB (PBM) metrics for restores, PITR, agent
+  versions and failed backups; existing PBM metrics unchanged #1418
+- 0.55.0: New restore and PITR metrics need find on admin.pbmRestores and
+  admin.pbmPITRChunks; without it they are missing and a warning is logged #1418
+- 0.55.0: Binary is about half the size; PBM collector now uses the MongoDB driver #1418
+- 0.55.0: On an arbiter of MongoDB 8.1+, a failed buildInfo is logged at debug level #1378
+- 0.55.0: Security: golang.org/x/net v0.62.0 (CVE-2026-78661) #1413; go-jose/v4
+  (CVE-2026-116587) is no longer a dependency #1406 #1418
+- 0.54.0: MongoDB 8.3 and 9.0 latency/queue histograms are now exported as histograms
+  (one series per bucket) instead of causing scrape errors #1356 #1383
+- 0.54.0: Behaviour change: these series are only exported with
+  --collector.diagnosticdata-histograms
+- 0.54.0: Docker images are multi-arch; -amd64/-arm64v8 tags no longer published #1358
+- 0.54.0: MongoDB URI credentials are redacted before logging #1347
+- 0.54.0: Security: built with Go 1.27.2 (CVE-2026-78667, CVE-2026-39821) and
+  golang.org/x/net 0.60.0 (CVE-2026-78669) #1351 #1387; golang.org/x/mod 0.40.0
+  (CVE-2026-56864, CVE-2026-56865) #1352
+- Dependency and CI updates
+* Fri Sep 04 2026 Ivan Garcia <igarcia@cloudox.org> - 0.53.0-1
 - Bump version to 0.53.0
-* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 0.52.0
+* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 0.52.0-1
 - Bump version to 0.52.0
-* Mon Apr 13 2026 Ivan Garcia <igarcia@cloudox.org> - 0.50.0
+* Mon Apr 13 2026 Ivan Garcia <igarcia@cloudox.org> - 0.50.0-1
 - Bump version to 0.50.0
-* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 0.49.0
+* Tue Mar 31 2026 Ivan Garcia <igarcia@cloudox.org> - 0.49.0-1
 - Initial packaging for the 0.49.0 branch
